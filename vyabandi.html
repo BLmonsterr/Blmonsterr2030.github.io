@@ -1,0 +1,52 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Theme Changer</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+    <div class="container">
+        <h1>Color Theme Changer</h1>
+        <div class="button-container">
+            <button class="btn-blue" onclick="changeColor('#3498db')">Blue</button>
+            <button class="btn-purple" onclick="changeColor('#9b59b6')">Purple</button>
+            <button class="btn-orange" onclick="changeColor('#e67e22')">Orange</button>
+            <button class="btn-random" onclick="randomColor()">Random</button>
+        </div>
+        <div class="current-color">
+            <p>Current Theme: <span id="colorName">Blue</span></p>
+            <p>Color Code: <span id="colorCode">#3498db</span></p>
+        </div>
+    </div>
+
+    <script>
+        
+    const colors = [
+            { name: 'Blue', code: '#3498db' },
+            { name: 'Purple', code: '#9b59b6' },
+            { name: 'Orange', code: '#e67e22' }
+        ];
+
+        function changeColor(color) {
+            document.body.style.backgroundColor = color;
+            
+            const colorObj = colors.find(c => c.code === color);
+            if (colorObj) {
+                document.getElementById('colorName').textContent = colorObj.name;
+                document.getElementById('colorCode').textContent = colorObj.code;
+            }
+        }
+
+        function randomColor() {
+            const randomIndex = Math.floor(Math.random() * colors.length);
+            const selectedColor = colors[randomIndex];
+            
+            changeColor(selectedColor.code);
+        }
+    </script>
+</body>
+</html>
+ 
